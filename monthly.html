@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>月間利用状況</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <template id="page-content">
+    <div class="tabs-row">
+      <div class="tab active">提供実績記録</div>
+      <div class="tab">勤怠・賃金</div>
+      <div style="flex:1;"></div>
+    </div>
+    <div class="alert-banner" style="margin-bottom:14px;">⚠️ 開所日マスタが設定されていません。</div>
+
+    <div class="month-nav">
+      <button>&lt; 前の月</button>
+      <input type="text" value="2026/07" style="text-align:center; border:1px solid #ccc; border-radius:4px; padding:6px 10px;" />
+      <button>次の月 &gt;</button>
+      <div class="toggle">編集モード <div class="switch"></div></div>
+      <div class="month-title">2026年7月</div>
+      <label><input type="checkbox" /> 食事提供</label>
+      <button class="filter-btn active">すべて</button>
+      <button class="filter-btn">就労選択</button>
+      <button class="btn-primary">⭳ 一覧出力</button>
+    </div>
+
+    <div class="monthly-table-wrap">
+      <table class="monthly-table" id="monthly-table"></table>
+    </div>
+  </template>
+
+  <script src="common.js"></script>
+  <script>
+    renderLayout("monthly", "月間利用状況");
+
+    const days = 31;
+    const weekdayNames = ["水","木","金","土","日","月","火","水","木","金","土","日","月","火","水","木","金","土","日","月","火","水","木","金","土","日","月","火","水","木","金"];
+
+    const users = [
+      { id: "50007", name: "三木 涼太郎" },
+      { id: "50008", name: "山口 乙羽" },
+      { id: "50009", name: "瀬戸 千夏" },
+      { id: "50010", name: "小谷 悠人" },
+      { id: "50012", name: "大瀬 嘉也" },
+      { id: "50013", name: "谷口 優一" },
+      { id: "50014", name: "南野 花奈" },
+    ];
+
+    function dayHeaderCells() {
+      let nums = `<th></th><th></th><th class="name-col">氏名</th>`;
+      let names = `<th></th><th></th><th></th>`;
+      for (let d = 1; d <= days; d++) {
+        const w = weekdayNames[d - 1];
+        const cls = w === "土" ? "day-sat" : w === "日" ? "day-sun" : "";
+        nums += `<th class="${cls}">${d}</th>`;
+        names += `<th class="${cls}">${w}</th>`;
+      }
+      nums += `<th>欠席</th><th>欠席時<br>対応加算</th><th>(内在宅)<br>算定数</th>`;
+      names += `<th></th><th></th><th></th>`;
+      return nums + "</tr><tr>" + names;
+    }
+
+    function emptyDayCells() {
+      let out = "";
+      for (let d = 1; d <= days; d++) {
+        const w = weekdayNames[d - 1];
+        const cls = w === "土" || w === "日" ? "weekend-cell" : "";
+        out += `<td class="${cls}"></td>`;
+      }
+      return out;
+    }
+
+    let html = `<thead><tr>${dayHeaderCells()}</tr></thead><tbody>`;
+
+    html += `<tr class="summary-row"><td></td><td></td><td class="name-cell">来所(算定)平均</td>${emptyDayCells()}<td></td><td></td><td></td></tr>`;
+    html += `<tr class="summary-row"><td>－</td><td></td><td class="name-cell">欠席</td>${emptyDayCells()}<td>0</td><td>0</td><td>(0) 1</td></tr>`;
+    html += `<tr class="summary-row"><td>－</td><td></td><td class="name-cell">欠席時対応加算</td>${emptyDayCells()}<td></td><td></td><td></td></tr>`;
+
+    users.forEach((u, i) => {
+      html += `<tr><td>${i + 1}</td><td>就選</td><td class="name-cell"><a class="link" href="#">${u.id} ${u.name}</a></td>${emptyDayCells()}<td>0</td><td>0</td><td>${u.id === "50014" ? 1 : 0}</td></tr>`;
+    });
+
+    html += `</tbody>`;
+    document.getElementById("monthly-table").innerHTML = html;
+  </script>
+</body>
+</html>

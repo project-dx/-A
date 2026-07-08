@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>日別利用状況</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <template id="page-content">
+    <div class="alert-banner">⚠️ 本日は開所日ではありません。</div>
+
+    <div class="day-nav">
+      <button>&lt; 前の日</button>
+      <input type="text" value="2026/07/08" style="text-align:center; border:1px solid #ccc; border-radius:4px; padding:6px 10px;" />
+      <button>次の日 &gt;</button>
+      <div class="day-title">2026年7月8日（水）</div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end;">
+      <table style="width:640px; border:1px solid #d9c9a3; margin-bottom:10px;">
+        <thead>
+          <tr>
+            <th style="border:none;"></th>
+            <th>欠席時<br />対応加算</th>
+            <th>欠席</th>
+            <th>算定数<br />/定員</th>
+            <th>食事</th>
+            <th>定員超過</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="background:#f6efd9; font-weight:bold;">就労選択</td>
+            <td style="text-align:center;">0</td>
+            <td style="text-align:center;">0</td>
+            <td style="text-align:center;">0/10</td>
+            <td style="text-align:center;">0</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active">すべて</button>
+      <button class="tab-btn">就労選択</button>
+      <button class="tab-btn" style="margin-left:auto;">☰ 表示切替</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>種別</th>
+          <th>氏名</th>
+          <th>予定</th>
+          <th>開始～終了<br />(勤務時間)</th>
+          <th>出欠</th>
+          <th>食事</th>
+          <th>加算</th>
+          <th>支援記録</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="section-label-row"><td colspan="10">日報</td></tr>
+        <tr>
+          <td>50007</td>
+          <td>就労選択</td>
+          <td><a class="link" href="#">三木 涼太郎</a><br /><small>[竹多 信恵]</small></td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td style="text-align:center;">～</td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td><div style="width:20px;height:20px;background:#c8e6c9;"></div></td>
+          <td></td>
+          <td></td>
+          <td>＋</td>
+        </tr>
+        <tr>
+          <td>50008</td>
+          <td>就労選択</td>
+          <td><a class="link" href="#">山口 乙羽</a><br /><small>[竹多 信恵]</small></td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td style="text-align:center;">～</td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td><div style="width:20px;height:20px;background:#c8e6c9;"></div></td>
+          <td></td>
+          <td></td>
+          <td>＋</td>
+        </tr>
+        <tr>
+          <td>50009</td>
+          <td>就労選択</td>
+          <td><a class="link" href="#">瀬戸 千夏</a></td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td style="text-align:center;">～</td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td><div style="width:20px;height:20px;background:#c8e6c9;"></div></td>
+          <td></td>
+          <td></td>
+          <td>＋</td>
+        </tr>
+        <tr>
+          <td>50014</td>
+          <td>就労選択</td>
+          <td><a class="link" href="#">南野 花奈</a><br /><small>[荒能 里美]</small></td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td style="text-align:center;">～</td>
+          <td><input type="text" style="width:50px;" /></td>
+          <td><div style="width:20px;height:20px;background:#c8e6c9;"></div></td>
+          <td></td>
+          <td>
+            <div class="case-note">
+              <span class="tag">(荒能)</span>
+              ケース記録:<br />
+              午前来所予定
+            </div>
+          </td>
+          <td>＋</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 0;">全4件</div>
+  </template>
+
+  <script src="common.js"></script>
+  <script>
+    renderLayout("daily", "日別利用状況");
+  </script>
+</body>
+</html>
