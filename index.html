@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ホーム</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <template id="page-content">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>やることリスト</h2>
+        <button class="btn-primary">＋新規登録</button>
+      </div>
+      <div class="toolbar">
+        <label>検索:</label>
+        <input type="text" />
+        <button class="filter-btn">すべて</button>
+        <button class="filter-btn active">未完</button>
+        <button class="filter-btn">完了</button>
+        <label style="margin-left:16px;">担当:</label>
+        <select class="page-size-select"><option></option></select>
+        <div class="spacer"></div>
+        <select class="page-size-select">
+          <option>5件表示</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>期限 ↕</th>
+            <th>やること</th>
+            <th>状態 ↕</th>
+            <th>登録日 ↕</th>
+            <th>担当者 ↕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="empty-row"><td colspan="5">該当の情報が存在しません。</td></tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <div>全0件</div>
+        <div class="pagination">
+          <button>&lt;</button>
+          <button>&gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>お知らせ</h2>
+      </div>
+      <div class="toolbar">
+        <label>検索:</label>
+        <input type="text" />
+        <div class="spacer"></div>
+        <select class="page-size-select">
+          <option>10件表示</option>
+        </select>
+      </div>
+      <table>
+        <tbody id="notice-body"></tbody>
+      </table>
+      <div class="table-footer">
+        <div>1～10件 / 全325件</div>
+        <div class="pagination">
+          <button>&lt;</button>
+          <span class="page-num current">1</span>
+          <span class="page-num">2</span>
+          <span class="page-num">3</span>
+          <span class="page-num">4</span>
+          <span class="page-num">5</span>
+          <span class="page-num">…</span>
+          <span class="page-num">33</span>
+          <button>&gt;</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="common.js"></script>
+  <script>
+    const notices = [
+      ["☁️", "【全体】関係先事業所の登録方法変更のお知らせ", "2026/06/29"],
+      ["☁️", "【相談】「申請者の状況」帳票の出力機能をリリースしました", "2026/06/23"],
+      ["☁️", "【B型・GH】令和8年6月報酬改定に伴う算定項目の登録について", "2026/06/15"],
+      ["☁️", "【児童】「通所前の様子」の連絡機能のリリース（6月15日夜間リリース）", "2026/06/15"],
+      ["☁️", "【GH】国保連請求リリースに伴う「支給情報」タブの追加について（4月20日夜間リリース）", "2026/04/20"],
+      ["☁️", "【B型】新請求機能：月次解除ボタンの表示・名称変更のお知らせ（4月20日夜間リリース）", "2026/04/20"],
+      ["🛠️", "【全体】4月20日夜間のシステムメンテナンス時間の延長について", "2026/04/17"],
+      ["☁️", "【GH】日別状況：食事・服薬・体調・加算等の「一括登録」機能をリリースしました（4月13日夜間リリース）", "2026/04/13"],
+      ["☁️", "【相談】モバイル版「実績記録」リリースのお知らせ（4月13日夜間リリース）", "2026/04/13"],
+      ["☁️", "【児童】保護者用連絡帳：きょうだい児の切替機能のリリース（4月13日夜間リリース）", "2026/04/13"],
+    ];
+    renderLayout("home", "ホーム");
+    document.getElementById("notice-body").innerHTML = notices
+      .map(
+        ([icon, text, date]) => `
+      <tr>
+        <td><span class="notice-icon">${icon}</span><a class="link" href="#">${text}</a></td>
+        <td style="text-align:right; white-space:nowrap;">${date}</td>
+      </tr>`
+      )
+      .join("");
+  </script>
+</body>
+</html>

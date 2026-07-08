@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>利用者一覧</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <template id="page-content">
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-bottom:10px;">
+      <button class="btn-primary" style="background:#2f6fce;">⭳ 一覧出力</button>
+      <button class="btn-primary">＋利用者登録</button>
+    </div>
+
+    <div class="subtabs">
+      <div class="subtab active">利用者一覧</div>
+      <div class="subtab">利用後の進路</div>
+    </div>
+
+    <div class="toolbar" style="padding:0 0 10px 0;">
+      <button class="filter-btn active">すべて</button>
+      <button class="filter-btn">登録のみ</button>
+      <button class="filter-btn">体験中</button>
+      <button class="filter-btn">利用中</button>
+      <button class="filter-btn">利用終了</button>
+      <button class="filter-btn" style="margin-left:16px;">☰ 詳細表示</button>
+      <div class="spacer"></div>
+      <button class="filter-btn active">すべて</button>
+      <button class="filter-btn">就労選択</button>
+    </div>
+
+    <div class="kana-row">
+      <button class="active">あ</button>
+      <button>か</button>
+      <button>さ</button>
+      <button>た</button>
+      <button>な</button>
+      <button>は</button>
+      <button>ま</button>
+      <button>や</button>
+      <button>ら</button>
+      <button>わ</button>
+      <button class="active">すべて</button>
+      <label style="margin-left:16px;">検索:</label>
+      <input type="text" style="border:1px solid #ccc; border-radius:3px; padding:6px 10px;" />
+      <label style="margin-left:16px;">担当:</label>
+      <select class="page-size-select"><option></option></select>
+      <div class="spacer"></div>
+      <select class="page-size-select"><option>50件表示</option></select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID ↕</th>
+          <th>種別 ↕</th>
+          <th>氏名 [担当者] ↕</th>
+          <th>利用開始 ↕</th>
+          <th>支給満了 ↕</th>
+          <th>期限 ↕</th>
+          <th>利用終了日 ↕</th>
+          <th>状態</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="user-body"></tbody>
+    </table>
+    <div class="table-footer">
+      <div>1～8件 / 全8件</div>
+      <div class="pagination">
+        <button>&lt;</button>
+        <span class="page-num current">1</span>
+        <button>&gt;</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="common.js"></script>
+  <script>
+    renderLayout("users", "利用者一覧");
+
+    const users = [
+      { id: "50007", name: "三木 涼太郎", staff: "竹多信恵", start: "2026/06/03", startMonths: "02か月", pay: "2026/07/31", payWarn: true, limit: "2026/07/31", limitNote: "負担上限", status: "利用中" },
+      { id: "50008", name: "山口 乙羽", staff: "竹多 信恵", start: "2026/07/02", startMonths: "01か月", pay: "設定されていません", payWarn: true, limit: "", status: "利用中" },
+      { id: "50009", name: "瀬戸 千夏", staff: "", start: "2026/06/04", startMonths: "02か月", pay: "設定されていません", payWarn: true, limit: "", status: "利用中" },
+      { id: "50010", name: "小谷 悠人", staff: "荒能 里美", start: "2026/07/23", startMonths: "01か月", pay: "", limit: "", status: "登録のみ" },
+      { id: "50011", name: "山田 真緒", staff: "荒能 里美", start: "2026/08/10", startMonths: "00か月", pay: "", limit: "", status: "登録のみ" },
+      { id: "50012", name: "大瀬 嘉也", staff: "荒能 里美", start: "2026/07/27", startMonths: "01か月", pay: "", limit: "", status: "登録のみ" },
+      { id: "50013", name: "谷口 優一", staff: "荒能 里美", start: "2026/07/30", startMonths: "01か月", pay: "", limit: "", status: "登録のみ" },
+      { id: "50014", name: "南野 花奈", staff: "荒能 里美", start: "2026/07/06", startMonths: "01か月", pay: "設定されていません", payWarn: true, limit: "", status: "利用中" },
+    ];
+
+    document.getElementById("user-body").innerHTML = users
+      .map(
+        (u) => `
+      <tr>
+        <td>${u.id}</td>
+        <td>就労選択</td>
+        <td><a class="link" href="#">${u.name}</a>${u.staff ? `<br /><small>[${u.staff}]</small>` : ""}</td>
+        <td>${u.start} <small>[${u.startMonths}]</small></td>
+        <td class="${u.payWarn ? "warn" : ""}">${u.pay}</td>
+        <td>${u.limit}${u.limitNote ? `<br /><small>[${u.limitNote}]</small>` : ""}</td>
+        <td></td>
+        <td class="status-pill">${u.status}</td>
+        <td><span class="delete-icon">🗑️</span></td>
+      </tr>`
+      )
+      .join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>受付</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <template id="page-content">
+    <div class="panel">
+      <div class="panel-header">
+        <div></div>
+        <button class="btn-primary">＋新規登録</button>
+      </div>
+      <div class="toolbar">
+        <label>検索:</label>
+        <input type="text" />
+        <button class="filter-btn active">すべて</button>
+        <button class="filter-btn">対応中</button>
+        <button class="filter-btn">利用見送</button>
+        <button class="filter-btn">利用決定</button>
+        <button class="filter-btn">その他</button>
+        <div class="spacer"></div>
+        <select class="page-size-select">
+          <option>10件表示</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>受付日 ↕</th>
+            <th>氏名など</th>
+            <th>受付内容</th>
+            <th>状況</th>
+            <th>更新日 ↕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="empty-row"><td colspan="6">該当の情報が存在しません。</td></tr>
+        </tbody>
+      </table>
+      <div class="table-footer">
+        <div>全0件</div>
+        <div class="pagination">
+          <button>&lt;</button>
+          <button>&gt;</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="common.js"></script>
+  <script>
+    renderLayout("reception", "受付");
+  </script>
+</body>
+</html>
